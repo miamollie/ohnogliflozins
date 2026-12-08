@@ -29,7 +29,7 @@ The deployed app may contain JavaScript for interaction, but the Astro and frame
 
 Clinical copy and recommendations remain subject to clinical owner approval and source review. This migration does not replace that responsibility.
 
-## TODO
+## Next Steps
 
 - Revalidate all clinical branches and outcomes against current guidance.
 - Establish browser and workflow tests.
