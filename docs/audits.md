@@ -74,6 +74,36 @@ Browser baseline, ideally from an Australian test location:
 
 This is concrete evidence that the old toolchain is not a reliable local baseline on the current environment. It does not require a framework fix for the migration; Astro is the cleaner replacement target.
 
+## Accessibility and responsive audit
+
+Audit date: 2026-12-09
+
+- Automated axe-core WCAG A/AA checks passed at 375px for `/`, `/flows`, `/preop`, and `/postop`.
+- Responsive measurements passed at 320, 375, 768, and 1440px with no horizontal overflow and one H1 on each route.
+- Guide-page primary controls measure at least 44px high on mobile.
+- The home page now has a semantic H1 without duplicate visible-logo announcement.
+- Guide pages have a skip link, a named home link, a named H1, semantic headings, and visible keyboard focus styles.
+- Workflow transitions move keyboard focus to the new question H2. The pre-op transition was checked after a Yes response.
+
+Changes made:
+
+- Added a skip link and focusable `<main>` target.
+- Added a stable header grid and mobile 44px home/control targets.
+- Replaced the visual-home-only identity with a hidden H1 plus decorative logo image.
+- Added visible `:focus-visible` styling for links, buttons, and disclosure controls.
+- Added `aria-live="polite"` workflow containers and H2 focus after state changes.
+- Kept the 600px content measure and 16/24px small-screen gutters to prevent overlap and horizontal overflow.
+
+Repeat the audit with the preview running:
+
+```sh
+npm run build
+npm run preview -- --host 127.0.0.1
+BASE_URL=http://127.0.0.1:4321 npm run audit:ui
+```
+
+The automated pass does not replace manual screen-reader, zoom, and real-device testing.
+
 ## Clinical boundary
 
 The app is a clinical decision aid. The existing 2020 institution disclaimer and referenced guidance are not enough to demonstrate that current source material, clinical ownership, or review cadence is valid. Clinical revalidation and sign-off are release gates for any rebuilt workflow.
