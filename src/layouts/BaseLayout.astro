@@ -1,0 +1,49 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  heading?: string;
+  isHome?: boolean;
+}
+
+const { title, heading, isHome = false } = Astro.props;
+---
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#004c8b" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="icon" href="/favicon.ico" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <main>
+      <header class="app-header">
+        {isHome ? (
+          <img class="home-logo" src="/mainLogo.png" alt="Gliflozin Guide" />
+        ) : (
+          <>
+            <a class="home-link" href="/" aria-label="Gliflozin Guide home">
+              <span aria-hidden="true">&#8962;</span>
+            </a>
+            <h1>{heading}</h1>
+            <img class="header-logo" src="/logoIcon.png" alt="" />
+          </>
+        )}
+      </header>
+      <div class="app-panel">
+        <slot />
+      </div>
+    </main>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js');
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -1,87 +1,49 @@
-if (typeof importScripts === 'function') {
-  // eslint-disable-next-line no-undef
-  importScripts('https://storage.googleapis.com/workbox-cdn/releases/5.0.0/workbox-sw.js');
-  /* global workbox */
-  if (workbox) {
-    console.log('Workbox is loaded');
-    /* injection point for manifest files.  */
-    // eslint-disable-next-line no-undef
-    workbox.precaching.precacheAndRoute(self.__WB_MANIFEST);
-    // control the uncontrolled client side
-    workbox.core.clientsClaim();
-    // transit the status from waiting to activate
-    workbox.core.skipWaiting();
+const CACHE_NAME = 'gliflozin-guide-v2';
+const PRECACHE = [
+  '/',
+  '/flows',
+  '/preop',
+  '/postop',
+  '/manifest.json',
+  '/mainLogo.png',
+  '/logoIcon.png',
+  '/favicon.ico',
+  '/196.png',
+  '/512.png',
+  '/152.png',
+  '/16.png',
+];
 
-    workbox.precaching.cleanupOutdatedCaches();
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches
+      .open(CACHE_NAME)
+      .then((cache) => cache.addAll(PRECACHE))
+      .then(() => self.skipWaiting()),
+  );
+});
 
-    /* custom cache rules */
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))))
+      .then(() => self.clients.claim()),
+  );
+});
 
-    //For images
-    workbox.routing.registerRoute(
-      new RegExp('.(?:png|gif|jpg|jpeg|webp|svg)$'),
-      new workbox.strategies.CacheFirst({
-        cacheName: 'image-caches',
-        plugins: [
-          new workbox.cacheableResponse.CacheableResponsePlugin({
-            statuses: [0, 200],
-          }),
-          new workbox.expiration.ExpirationPlugin({
-            maxEntries: 20,
-            maxAgeSeconds: 12 * 60 * 60,
-          }),
-        ],
-      }),
-      'GET',
-    );
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
 
-    //For JS/CSS
-    /*
-      Resources are requested from both the cache and the network in parallel.
-      The strategy will respond with the cached version if available, otherwise wait for the network response.
-      The cache is updated with the network response with each successful request
-      */
-    workbox.routing.registerRoute(
-      new RegExp('.(?:js|css)$'),
-      new workbox.strategies.StaleWhileRevalidate({
-        cacheName: 'js-css-caches',
-        plugins: [
-          new workbox.cacheableResponse.CacheableResponsePlugin({
-            statuses: [0, 200],
-          }),
-          new workbox.expiration.ExpirationPlugin({
-            maxEntries: 20,
-            maxAgeSeconds: 12 * 60 * 60,
-          }),
-        ],
-      }),
-    );
-
-    //For HTML
-    workbox.routing.registerRoute(
-      new RegExp('/'),
-      new workbox.strategies.NetworkFirst({
-        cacheName: 'html-caches',
-        plugins: [
-          new workbox.cacheableResponse.CacheableResponsePlugin({
-            statuses: [0, 200],
-          }),
-          new workbox.expiration.ExpirationPlugin({
-            maxEntries: 20,
-            maxAgeSeconds: 12 * 60 * 60,
-          }),
-        ],
-      }),
-      'GET',
-    );
-
-    //Other resources
-    workbox.routing.registerRoute(
-      new RegExp('/_next/static/'),
-      new workbox.strategies.StaleWhileRevalidate({
-        cacheName: 'static-caches',
-      }),
-    );
-  } else {
-    console.log('Workbox could not be loaded. No Offline support');
-  }
-}
+  event.respondWith(
+    fetch(event.request)
+      .then((response) => {
+        if (response.ok) {
+          const copy = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        }
+        return response;
+      })
+      .catch(() => caches.match(event.request).then((cached) => cached || caches.match('/'))),
+  );
+});

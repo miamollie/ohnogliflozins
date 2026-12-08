@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { postOpFlow } from '../data/flows.js';
+---
+<BaseLayout title="Post-op guide | Gliflozin Guide" heading="Post Op Guide">
+  <div id="postop-flow" aria-live="polite"></div>
+  <script>
+    import { renderFlow } from '../scripts/workflow.js';
+    import { postOpFlow } from '../data/flows.js';
+    renderFlow(document.querySelector('#postop-flow'), postOpFlow);
+  </script>
+</BaseLayout>

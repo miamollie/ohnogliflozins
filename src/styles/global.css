@@ -1,0 +1,146 @@
+:root {
+  --blue: #004c8b;
+  --blue-light: #1976d2;
+  --blue-soft: #e3f2fd;
+  --text: #263238;
+  --border: #b0bec5;
+  font-family: Georgia, 'Times New Roman', serif;
+  color: var(--text);
+  background: #fff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+main {
+  min-height: 100vh;
+}
+
+.app-header {
+  min-height: 64px;
+  display: grid;
+  grid-template-columns: 48px 1fr 48px;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-bottom: 1px solid #dce4ea;
+}
+
+.app-header h1 {
+  margin: 0;
+  text-align: center;
+  font-size: 1.25rem;
+  color: var(--blue);
+}
+
+.home-logo {
+  width: min(300px, 70vw);
+  display: block;
+  margin: 8px auto;
+}
+.home-link {
+  color: var(--blue);
+  text-decoration: none;
+  font-size: 1.75rem;
+}
+.header-logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  justify-self: end;
+}
+
+.app-panel {
+  width: min(600px, calc(100% - 32px));
+  min-height: calc(100vh - 96px);
+  margin: 16px auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.app-panel p {
+  line-height: 1.55;
+}
+
+button,
+.button {
+  min-height: 44px;
+  border: 1px solid var(--blue);
+  border-radius: 4px;
+  background: var(--blue);
+  color: #fff;
+  padding: 10px 18px;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button.secondary,
+.button.secondary {
+  background: #fff;
+  color: var(--blue);
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.actions.single {
+  grid-template-columns: 1fr;
+}
+
+.flow-card {
+  display: grid;
+  gap: 12px;
+}
+.flow-card h2 {
+  margin: 0;
+  color: var(--blue);
+}
+.flow-card .detail {
+  text-align: left;
+}
+.result {
+  border-left: 4px solid var(--blue);
+  padding: 8px 16px;
+  text-align: left;
+}
+.guide-list {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+}
+.guide-list a {
+  min-height: 100px;
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+}
+
+.disclaimer {
+  font-size: 0.95rem;
+}
+.disclaimer summary {
+  color: var(--blue);
+  cursor: pointer;
+}
+
+@media (max-width: 480px) {
+  .app-panel {
+    width: calc(100% - 24px);
+    margin: 12px auto;
+  }
+  .actions {
+    grid-template-columns: 1fr;
+  }
+}
