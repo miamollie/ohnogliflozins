@@ -1,5 +1,5 @@
 ---
-import '../styles/global.css';
+import "../styles/global.css";
 
 interface Props {
   title: string;
@@ -9,6 +9,7 @@ interface Props {
 
 const { title, heading, isHome = false } = Astro.props;
 ---
+
 <!doctype html>
 <html lang="en-AU">
   <head>
@@ -20,28 +21,32 @@ const { title, heading, isHome = false } = Astro.props;
     <title>{title}</title>
   </head>
   <body>
-    <main>
-      <header class="app-header">
-        {isHome ? (
-          <img class="home-logo" src="/mainLogo.png" alt="Gliflozin Guide" />
-        ) : (
-          <>
-            <a class="home-link" href="/" aria-label="Gliflozin Guide home">
-              <span aria-hidden="true">&#8962;</span>
-            </a>
-            <h1>{heading}</h1>
-            <img class="header-logo" src="/logoIcon.png" alt="" />
-          </>
-        )}
-      </header>
-      <div class="app-panel">
-        <slot />
-      </div>
+    <a class="skip-link" href="#main-content">
+      Skip to main content
+    </a>
+    <header class="app-header">
+      {isHome ? (
+        <>
+          <h1 class="sr-only">Gliflozin Guide</h1>
+          <img class="home-logo" src="/mainLogo.png" alt="" />
+        </>
+      ) : (
+        <>
+          <a class="home-link" href="/" aria-label="Gliflozin Guide home">
+            <span aria-hidden="true">&#8962;</span>
+          </a>
+          <h1>{heading}</h1>
+          <img class="header-logo" src="/logoIcon.png" alt="" />
+        </>
+      )}
+    </header>
+    <main id="main-content" class="app-panel" tabindex="-1">
+      <slot />
     </main>
     <script>
-      if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker.register('/sw.js');
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("/sw.js");
         });
       }
     </script>

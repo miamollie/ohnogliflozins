@@ -6,6 +6,13 @@ function renderFlow(root, flow) {
     render();
   }
 
+  function focusStepHeading() {
+    const heading = root.querySelector('h2');
+    if (!heading) return;
+    heading.setAttribute('tabindex', '-1');
+    heading.focus({ preventScroll: true });
+  }
+
   function render() {
     const step = flow.states[state];
 
@@ -23,6 +30,7 @@ function renderFlow(root, flow) {
         </article>
       `;
       root.querySelector('[data-reset]').addEventListener('click', reset);
+      focusStepHeading();
       return;
     }
 
@@ -38,6 +46,7 @@ function renderFlow(root, flow) {
         state = step.next;
         render();
       });
+      focusStepHeading();
       return;
     }
 
@@ -60,6 +69,7 @@ function renderFlow(root, flow) {
       state = step.no;
       render();
     });
+    focusStepHeading();
   }
 
   render();

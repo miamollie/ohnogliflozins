@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { preOpFlow, postOpFlow } from './flows.js';
+import { preOpFlow, postOpFlow } from './flows.ts';
 
 const preOpCases = [
   ['initial', 'yes', 'withHeldWell'],
@@ -47,7 +47,10 @@ for (const [from, answer, expected] of postOpCases) {
   });
 }
 
-for (const [name, flow] of [['pre-op', preOpFlow], ['post-op', postOpFlow]]) {
+for (const [name, flow] of [
+  ['pre-op', preOpFlow],
+  ['post-op', postOpFlow],
+]) {
   test(`${name}: every final state has copy and reset guidance remains resettable`, () => {
     const finalStates = Object.entries(flow.states).filter(([, step]) => step.final);
     assert.ok(finalStates.length > 0);

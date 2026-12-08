@@ -25,5 +25,10 @@
   "bugs": {
     "url": "https://github.com/miamollie/ohnogliflozins/issues"
   },
-  "homepage": "https://github.com/miamollie/ohnogliflozins#readme"
+  "homepage": "https://github.com/miamollie/ohnogliflozins#readme",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "axe-core": "^4.14.1",
+    "playwright": "^1.65.2"
+  }
 }
