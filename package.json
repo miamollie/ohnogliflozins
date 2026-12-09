@@ -1,7 +1,7 @@
 {
   "name": "ohnogliflozins",
   "version": "2.0.0",
-  "description": "Decision app for gliflozins",
+  "description": "Clinical Decision app for Gliflozins",
   "type": "module",
   "scripts": {
     "dev": "astro dev",
@@ -11,24 +11,21 @@
     "test": "node --test src/**/*.test.js"
   },
   "dependencies": {
-    "astro": "^5.18.2"
+    "@astrojs/check": "^0.9.12",
+    "astro": "^7.4.14",
+    "typescript": "^6.0.3"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/miamollie/ohnogliflozins.git"
   },
   "keywords": [
-    "gliflozin"
+    "Gliflozin"
   ],
   "author": "miamollie",
   "license": "ISC",
   "bugs": {
     "url": "https://github.com/miamollie/ohnogliflozins/issues"
   },
-  "homepage": "https://github.com/miamollie/ohnogliflozins#readme",
-  "devDependencies": {
-    "@axe-core/playwright": "^4.14.1",
-    "axe-core": "^4.14.1",
-    "playwright": "^1.65.2"
-  }
+  "homepage": "https://www.gliflozinguide.com"
 }

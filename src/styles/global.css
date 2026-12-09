@@ -7,6 +7,7 @@
   font-family: Georgia, 'Times New Roman', serif;
   color: var(--text);
   background: #fff;
+  font-size: 1.5rem;
 }
 
 * {
@@ -22,10 +23,40 @@ main {
   min-height: 100vh;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -48px;
+  z-index: 100;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  background: #fff;
+  color: var(--blue);
+  border: 2px solid var(--blue);
+}
+
+.skip-link:focus {
+  top: 8px;
+}
+
 .app-header {
   min-height: 64px;
   display: grid;
-  grid-template-columns: 48px 1fr 48px;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
   align-items: center;
   gap: 8px;
   padding: 8px 16px;
@@ -40,11 +71,16 @@ main {
 }
 
 .home-logo {
+  grid-column: 1 / -1;
   width: min(300px, 70vw);
   display: block;
   margin: 8px auto;
 }
 .home-link {
+  width: 44px;
+  min-height: 44px;
+  display: inline-grid;
+  place-items: center;
   color: var(--blue);
   text-decoration: none;
   font-size: 1.75rem;
@@ -69,6 +105,11 @@ main {
 
 .app-panel p {
   line-height: 1.55;
+}
+
+:where(a, button, summary):focus-visible {
+  outline: 3px solid #ffb300;
+  outline-offset: 3px;
 }
 
 button,
@@ -131,11 +172,27 @@ button.secondary,
   font-size: 0.95rem;
 }
 .disclaimer summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   color: var(--blue);
   cursor: pointer;
 }
 
 @media (max-width: 480px) {
+  .app-header {
+    min-height: 72px;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    padding-inline: 8px;
+  }
+
+  .home-link {
+    width: 44px;
+    min-height: 44px;
+    display: inline-grid;
+    place-items: center;
+  }
   .app-panel {
     width: calc(100% - 24px);
     margin: 12px auto;

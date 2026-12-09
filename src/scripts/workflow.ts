@@ -1,16 +1,13 @@
-function renderFlow(root, flow) {
+import type { Flow } from '../data/flows.js';
+
+function renderFlow<StateName extends string>(root: Element | null, flow: Flow<StateName>): void {
+  if (!root) return;
+
   let state = flow.initial;
 
   function reset() {
     state = flow.initial;
     render();
-  }
-
-  function focusStepHeading() {
-    const heading = root.querySelector('h2');
-    if (!heading) return;
-    heading.setAttribute('tabindex', '-1');
-    heading.focus({ preventScroll: true });
   }
 
   function render() {
@@ -29,12 +26,11 @@ function renderFlow(root, flow) {
           <div class="actions single"><button type="button" data-reset>Start again</button></div>
         </article>
       `;
-      root.querySelector('[data-reset]').addEventListener('click', reset);
-      focusStepHeading();
+      root.querySelector<HTMLButtonElement>('[data-reset]')?.addEventListener('click', reset);
       return;
     }
 
-    if (step.next) {
+    if ('next' in step) {
       root.innerHTML = `
         <article class="flow-card">
           <h2>${step.question}</h2>
@@ -42,11 +38,10 @@ function renderFlow(root, flow) {
           <div class="actions single"><button type="button" data-next>Next</button></div>
         </article>
       `;
-      root.querySelector('[data-next]').addEventListener('click', () => {
+      root.querySelector<HTMLButtonElement>('[data-next]')?.addEventListener('click', () => {
         state = step.next;
         render();
       });
-      focusStepHeading();
       return;
     }
 
@@ -61,15 +56,14 @@ function renderFlow(root, flow) {
       </article>
     `;
 
-    root.querySelector('[data-answer="yes"]').addEventListener('click', () => {
+    root.querySelector<HTMLButtonElement>('[data-answer="yes"]')?.addEventListener('click', () => {
       state = step.yes;
       render();
     });
-    root.querySelector('[data-answer="no"]').addEventListener('click', () => {
+    root.querySelector<HTMLButtonElement>('[data-answer="no"]')?.addEventListener('click', () => {
       state = step.no;
       render();
     });
-    focusStepHeading();
   }
 
   render();
